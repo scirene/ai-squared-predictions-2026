@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Predictions 2026 — Data-Driven Forecasts for Investors</title>
+<style>
+  :root {
+    --bg: #0a0e17;
+    --surface: #111827;
+    --surface2: #1a2236;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --accent: #6366f1;
+    --accent-light: #818cf8;
+    --green: #10b981;
+    --green-bg: rgba(16,185,129,0.1);
+    --red: #ef4444;
+    --red-bg: rgba(239,68,68,0.1);
+    --yellow: #f59e0b;
+    --yellow-bg: rgba(245,158,11,0.1);
+    --blue: #3b82f6;
+    --blue-bg: rgba(59,130,246,0.1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 32px 0 24px;
+    margin-bottom: 32px;
+  }
+  header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #818cf8, #6366f1, #4f46e5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  header .subtitle {
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+  .meta-bar {
+    display: flex;
+    gap: 24px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .meta-item .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot-green { background: var(--green); }
+  .dot-yellow { background: var(--yellow); }
+  .dot-red { background: var(--red); }
+
+  /* Summary Stats */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .stat-card .stat-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--accent-light);
+  }
+  .stat-card .stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* Navigation */
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .nav-tab {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-tab:hover { border-color: var(--accent); color: var(--text); }
+  .nav-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  /* Prediction Cards */
+  .predictions { display: flex; flex-direction: column; gap: 24px; margin-bottom: 48px; }
+  .prediction-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .prediction-card:hover { border-color: var(--accent); }
+  .prediction-card.hidden { display: none; }
+
+  .card-header {
+    padding: 24px 24px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .card-number {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .card-category {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .cat-progress { background: var(--blue-bg); color: var(--blue); }
+  .cat-walls { background: var(--yellow-bg); color: var(--yellow); }
+  .cat-buildout { background: var(--green-bg); color: var(--green); }
+  .cat-financials { background: var(--red-bg); color: var(--red); }
+  .cat-market { background: rgba(168,85,247,0.1); color: #a855f7; }
+  .cat-adoption { background: rgba(236,72,153,0.1); color: #ec4899; }
+  .cat-china { background: rgba(251,146,60,0.1); color: #fb923c; }
+
+  .card-title {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+
+  /* Probability gauge */
+  .prob-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 80px;
+  }
+  .prob-ring {
+    position: relative;
+    width: 68px; height: 68px;
+  }
+  .prob-ring svg { transform: rotate(-90deg); }
+  .prob-ring circle {
+    fill: none;
+    stroke-width: 5;
+    cx: 34; cy: 34; r: 28;
+  }
+  .prob-ring .bg { stroke: var(--border); }
+  .prob-ring .fill { stroke-linecap: round; transition: stroke-dashoffset 1s ease; }
+  .prob-value {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .prob-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* Card body */
+  .card-body { padding: 0 24px 20px; }
+
+  .prediction-text {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 16px;
+    padding: 16px;
+    background: var(--surface2);
+    border-radius: 10px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .non-consensus {
+    font-size: 13px;
+    color: var(--yellow);
+    background: var(--yellow-bg);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+  }
+  .non-consensus strong { color: var(--yellow); }
+
+  .falsifiable {
+    font-size: 13px;
+    padding: 12px 16px;
+    background: rgba(99,102,241,0.08);
+    border: 1px solid rgba(99,102,241,0.2);
+    border-radius: 8px;
+    margin-bottom: 16px;
+    color: var(--text-muted);
+  }
+  .falsifiable strong { color: var(--accent-light); }
+
+  /* Evidence section */
+  .evidence-section {
+    border-top: 1px solid var(--border);
+    padding: 20px 24px;
+  }
+  .evidence-toggle {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    user-select: none;
+  }
+  .evidence-toggle:hover { color: var(--text); }
+  .evidence-toggle .arrow { transition: transform 0.2s; display: inline-block; }
+  .evidence-toggle .arrow.open { transform: rotate(90deg); }
+
+  .evidence-content {
+    display: none;
+    margin-top: 16px;
+  }
+  .evidence-content.show { display: block; }
+
+  .evidence-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 700px) {
+    .evidence-columns { grid-template-columns: 1fr; }
+  }
+
+  .evidence-col h4 {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .evidence-col.supporting h4 { color: var(--green); }
+  .evidence-col.contradicting h4 { color: var(--red); }
+
+  .evidence-item {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 10px 12px;
+    background: var(--surface2);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .evidence-item .ev-date {
+    font-size: 11px;
+    color: var(--text-muted);
+    opacity: 0.7;
+    display: block;
+    margin-top: 4px;
+  }
+  .evidence-item a {
+    color: var(--accent-light);
+    text-decoration: none;
+  }
+  .evidence-item a:hover { text-decoration: underline; }
+
+  /* Key data */
+  .key-data {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .data-chip {
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 100px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .data-chip span { color: var(--text); font-weight: 600; }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 0;
+    margin-top: 48px;
+  }
+  .footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-text { font-size: 13px; color: var(--text-muted); }
+  .methodology-link {
+    color: var(--accent-light);
+    text-decoration: none;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  /* Methodology modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    max-width: 700px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 32px;
+  }
+  .modal h2 {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+  .modal p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    line-height: 1.7;
+  }
+  .modal-close {
+    float: right;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .modal-close:hover { color: var(--text); }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    header h1 { font-size: 22px; }
+    .card-header { flex-direction: column; }
+    .prob-container { flex-direction: row; gap: 12px; }
+    .summary-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Confidence distribution mini chart */
+  .confidence-dist {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 40px;
+    margin-top: 8px;
+  }
+  .conf-bar {
+    flex: 1;
+    border-radius: 3px 3px 0 0;
+    min-width: 20px;
+    position: relative;
+    cursor: default;
+  }
+  .conf-bar-tooltip {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    z-index: 10;
+  }
+  .conf-bar:hover .conf-bar-tooltip { display: block; }
+
+  /* Updated timestamp */
+  .last-updated {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--green);
+    background: var(--green-bg);
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-top: 12px;
+  }
+  .pulse {
+    width: 8px; height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.4; }
+    100% { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>AI Predictions 2026</h1>
+    <div class="subtitle">Data-driven, falsifiable forecasts on frontier AI — designed for investors navigating the technology buildout</div>
+    <div class="meta-bar">
+      <div class="meta-item"><span class="dot dot-green"></span> 12 Predictions</div>
+      <div class="meta-item"><span class="dot dot-yellow"></span> 7 Categories</div>
+      <div class="meta-item"><span class="dot dot-red"></span> Mean Probability: 71%</div>
+    </div>
+    <div class="last-updated"><span class="pulse"></span> Research current as of February 11, 2026</div>
+  </header>
+
+  <!-- Summary Stats -->
+  <div class="summary-grid">
+    <div class="stat-card">
+      <div class="stat-value">71%</div>
+      <div class="stat-label">Mean Confidence</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">5</div>
+      <div class="stat-label">Non-Consensus Calls</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">$650B</div>
+      <div class="stat-label">2026 Hyperscaler Capex (Est.)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">~3mo</div>
+      <div class="stat-label">Predicted US-China Model Gap</div>
+    </div>
+  </div>
+
+  <!-- Confidence Distribution -->
+  <div class="stat-card" style="margin-bottom: 32px;">
+    <div style="font-size:13px; color:var(--text-muted); margin-bottom:8px; text-align:left;">Confidence Distribution Across Predictions</div>
+    <div class="confidence-dist">
+      <div class="conf-bar" style="height:15%; background:var(--red);">
+        <div class="conf-bar-tooltip">60-64%: 2 predictions</div>
+      </div>
+      <div class="conf-bar" style="height:35%; background:var(--yellow);">
+        <div class="conf-bar-tooltip">65-69%: 4 predictions</div>
+      </div>
+      <div class="conf-bar" style="height:55%; background:var(--accent);">
+        <div class="conf-bar-tooltip">70-74%: 5 predictions</div>
+      </div>
+      <div class="conf-bar" style="height:30%; background:var(--green);">
+        <div class="conf-bar-tooltip">75-79%: 3 predictions</div>
+      </div>
+      <div class="conf-bar" style="height:20%; background:var(--green);">
+        <div class="conf-bar-tooltip">80%+: 2 predictions</div>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted); margin-top:4px;">
+      <span>60%</span><span>65%</span><span>70%</span><span>75%</span><span>80%+</span>
+    </div>
+  </div>
+
+  <!-- Nav Tabs -->
+  <div class="nav-tabs">
+    <div class="nav-tab active" data-filter="all">All Predictions</div>
+    <div class="nav-tab" data-filter="progress">AI Progress</div>
+    <div class="nav-tab" data-filter="walls">AI Walls</div>
+    <div class="nav-tab" data-filter="buildout">Buildout</div>
+    <div class="nav-tab" data-filter="financials">Financials</div>
+    <div class="nav-tab" data-filter="market">Market</div>
+    <div class="nav-tab" data-filter="adoption">Adoption</div>
+    <div class="nav-tab" data-filter="china">China</div>
+  </div>
+
+  <!-- Predictions -->
+  <div class="predictions">
+
+    <!-- PREDICTION 1: AI Progress -->
+    <div class="prediction-card" data-category="progress">
+      <div class="card-header">
+        <div>
+          <div class="card-number">Prediction #1 &nbsp;<span class="card-category cat-progress">AI Progress</span></div>
+          <div class="card-title">Frontier models will impress on benchmarks but disappoint in production — the "capability overhang" will grow, not shrink</div>
+        </div>
+        <div class="prob-container">
+          <div class="prob-ring">
+            <svg width="68" height="68"><circle class="bg" /><circle class="fill" style="stroke:var(--accent); stroke-dasharray:175.9; stroke-dashoffset:52.8;" /></svg>
+            <div class="prob-value">70%</div>
+          </div>
+          <div class="prob-label">confidence</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prediction-text">
+          By December 2026, frontier models will exceed 50% on FrontierMath Tier 4 (from 31% today) and 90% on SWE-bench Verified (from 80.9%). They will demonstrate autonomous multi-hour coding sessions. However, the gap between demo performance and reliable real-world deployment will <strong>widen</strong>. Enterprise "pilot purgatory" (95% failure rate today) will persist at 85%+ failure rates through year-end.
+        </div>
+        <div class="non-consensus">
+          <strong>Non-consensus angle:</strong> The prevailing narrative is either "AGI is imminent" or "we've hit a wall." Neither is right. Capabilities will keep climbing on benchmarks, but the translation to production value will lag further behind — making the story more about deployment engineering than model capability.
+        </div>
+        <div class="falsifiable">
+          <strong>Falsifiable criteria:</strong> (1) FrontierMath Tier 4 &gt; 50% by any frontier model by Dec 2026. (2) SWE-bench Verified &gt; 90%. (3) Enterprise GenAI pilot-to-production failure rate remains above 85% per credible survey.
+        </div>
+        <div class="key-data">
+          <div class="data-chip">FrontierMath T4: <span>31% (Feb 2026)</span></div>
+          <div class="data-chip">SWE-bench: <span>80.9%</span></div>
+          <div class="data-chip">Pilot failure rate: <span>95%</span></div>
+          <div class="data-chip">AIME 2025: <span>100%</span></div>
+        </div>
+      </div>
+      <div class="evidence-section">
+        <div class="evidence-toggle" onclick="toggleEvidence(this)">
+          <span class="arrow">&#9654;</span> Evidence Tracker (4 items)
+        </div>
+        <div class="evidence-content">
+          <div class="evidence-columns">
+            <div class="evidence-col supporting">
+              <h4>&#9650; Supporting</h4>
+              <div class="evidence-item">GPT-5.2 achieved 31% on FrontierMath Tier 4 — a 10x improvement over prior models' 3%, suggesting rapid benchmark gains will continue.<span class="ev-date">Jan 2026 — Epoch AI</span></div>
+              <div class="evidence-item">MIT study found 95% of GenAI pilots fail to achieve business value, with only 5% reporting significant EBIT impact — the deployment gap is real and widening.<span class="ev-date">2025 — MIT Sloan</span></div>
+            </div>
+            <div class="evidence-col contradicting">
+              <h4>&#9660; Contradicting</h4>
+              <div class="evidence-item">Anthropic's Claude Code reached $1B ARR in under a year, suggesting at least coding deployment is translating to production value faster than expected.<span class="ev-date">Feb 2026 — Anthropic</span></div>
+              <div class="evidence-item">Agentic AI capabilities (Computer Use, Operator) are rapidly advancing, which could close the capability-deployment gap in narrow domains faster than expected.<span class="ev-date">Late 2025 — Multiple</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREDICTION 2: AI Walls -->
+    <div class="prediction-card" data-category="walls">
+      <div class="card-header">
+        <div>
+          <div class="card-number">Prediction #2 &nbsp;<span class="card-category cat-walls">AI Walls</span></div>
+          <div class="card-title">The binding constraint won't be compute or data — it will be evaluation, alignment, and deployment readiness</div>
+        </div>
+        <div class="prob-container">
+          <div class="prob-ring">
+            <svg width="68" height="68"><circle class="bg" /><circle class="fill" style="stroke:var(--yellow); stroke-dasharray:175.9; stroke-dashoffset:44.0;" /></svg>
+            <div class="prob-value">75%</div>
+          </div>
+          <div class="prob-label">confidence</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prediction-text">
+          Training data will NOT run out in 2026 thanks to synthetic data pipelines. Compute will continue scaling. The primary bottleneck will shift to the <strong>output side</strong>: the inability to reliably evaluate, verify, and steer model outputs for complex tasks. By H2 2026, "evaluation infrastructure" and "AI reliability engineering" will become the most-discussed constraints among practitioners, eclipsing data and compute.
+        </div>
+        <div class="non-consensus">
+          <strong>Non-consensus angle:</strong> Most analysis focuses on supply-side constraints (compute, data, energy). The real wall is demand-side: we can build capable models faster than we can verify they work correctly. The evaluation bottleneck — knowing when AI output is good enough to trust — is systematically underappreciated.
+        </div>
+        <div class="falsifiable">
+          <strong>Falsifiable criteria:</strong> (1) No major lab publicly declares training data exhaustion in 2026. (2) "Evaluation," "reliability," or "verification" becomes a top-3 discussed constraint in at least 2 major industry surveys (e.g., State of AI, McKinsey AI survey) by end 2026.
+        </div>
+        <div class="key-data">
+          <div class="data-chip">Inference demand vs training: <span>118x by 2026</span></div>
+          <div class="data-chip">Synthetic data: <span>rapidly scaling</span></div>
+          <div class="data-chip">Hallucination rate: <span>6.2% (GPT-5.2)</span></div>
+        </div>
+      </div>
+      <div class="evidence-section">
+        <div class="evidence-toggle" onclick="toggleEvidence(this)">
+          <span class="arrow">&#9654;</span> Evidence Tracker (4 items)
+        </div>
+        <div class="evidence-content">
+          <div class="evidence-columns">
+            <div class="evidence-col supporting">
+              <h4>&#9650; Supporting</h4>
+              <div class="evidence-item">Inference demand projected to exceed training by 118x by 2026, shifting bottleneck from training to deployment-time reliability.<span class="ev-date">2025 — Epoch AI</span></div>
+              <div class="evidence-item">60% of enterprises cite "risk and compliance concerns" as barriers to agentic AI — this is fundamentally an evaluation/trust problem, not a capability problem.<span class="ev-date">2025 — Deloitte</span></div>
+            </div>
+            <div class="evidence-col contradicting">
+              <h4>&#9660; Contradicting</h4>
+              <div class="evidence-item">GPT-5.2 hallucination rate fell to 6.2% (40% reduction), suggesting reliability improvements may keep pace with capability gains.<span class="ev-date">Jan 2026 — OpenAI</span></div>
+              <div class="evidence-item">Power constraints creating real regional bottlenecks (PJM capacity prices up 11.4x), suggesting supply-side constraints may bind before demand-side issues dominate the conversation.<span class="ev-date">2025-2026 — PJM</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREDICTION 3: Power -->
+    <div class="prediction-card" data-category="buildout">
+      <div class="card-header">
+        <div>
+          <div class="card-number">Prediction #3 &nbsp;<span class="card-category cat-buildout">Buildout</span></div>
+          <div class="card-title">Power costs will surge but create a moat, not a wall — smaller players get priced out while hyperscalers absorb the cost</div>
+        </div>
+        <div class="prob-container">
+          <div class="prob-ring">
+            <svg width="68" height="68"><circle class="bg" /><circle class="fill" style="stroke:var(--green); stroke-dasharray:175.9; stroke-dashoffset:44.0;" /></svg>
+            <div class="prob-value">75%</div>
+          </div>
+          <div class="prob-label">confidence</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prediction-text">
+          Power costs will rise to 15-25% of total data center operating costs (from ~10-15% currently). At least 2 major data center projects will face delays or downsizing due to grid constraints. However, power will <strong>NOT</strong> become a binding constraint for the top 3-4 hyperscalers — they will solve it through long-term PPAs, nuclear deals, and on-site generation. The real impact is competitive: power becomes a moat that accelerates market concentration.
+        </div>
+        <div class="non-consensus">
+          <strong>Non-consensus angle:</strong> The popular narrative frames power as a crisis for AI. It's actually a competitive advantage for incumbents. Meta's 6.6GW nuclear deals, Microsoft's Three Mile Island restart, and Amazon's 1.9GW Talen deal create structural advantages that no startup can match. Power scarcity helps, not hurts, the hyperscalers.
+        </div>
+        <div class="falsifiable">
+          <strong>Falsifiable criteria:</strong> (1) Power costs reach 15-25% of operating costs for new data centers by end 2026 (verifiable via industry reports). (2) At least 2 publicly announced data center projects delayed/downsized. (3) No top-3 hyperscaler publicly cites power as limiting their AI capacity expansion.
+        </div>
+        <div class="key-data">
+          <div class="data-chip">PJM capacity price: <span>$329/MW-day (11.4x increase)</span></div>
+          <div class="data-chip">Meta nuclear: <span>6.6 GW by 2035</span></div>
+          <div class="data-chip">2026 AI power: <span>~90 TWh</span></div>
+          <div class="data-chip">Wholesale spike: <span>$1,800/MWh (VA)</span></div>
+        </div>
+      </div>
+      <div class="evidence-section">
+        <div class="evidence-toggle" onclick="toggleEvidence(this)">
+          <span class="arrow">&#9654;</span> Evidence Tracker (4 items)
+        </div>
+        <div class="evidence-content">
+          <div class="evidence-columns">
+            <div class="evidence-col supporting">
+              <h4>&#9650; Supporting</h4>
+              <div class="evidence-item">Meta signed 3 nuclear agreements (TerraPower, Oklo, Vistra) for 6.6GW of clean energy — demonstrating hyperscaler ability to solve power through capital deployment.<span class="ev-date">Jan 2026 — Bloomberg</span></div>
+              <div class="evidence-item">PJM capacity prices surged from $28.92 to $329.17/MW-day (11.4x), with data centers responsible for 63% of the increase, adding $6.5B to grid costs.<span class="ev-date">2025-2026 — PJM</span></div>
+            </div>
+            <div class="evidence-col contradicting">
+              <h4>&#9660; Contradicting</h4>
+              <div class="evidence-item">Nuclear capacity expansion far too slow — 85-90 GW needed globally by 2030 but less than 10% will be available. This could bind even hyperscalers by late 2026.<span class="ev-date">2025 — IAEA</span></div>
+              <div class="evidence-item">Winter 2026 wholesale spike to $1,800/MWh in Virginia suggests grid instability could force unexpected shutdowns, affecting even well-capitalized operators.<span class="ev-date">Jan 2026 — Grid data</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREDICTION 4: Memory/TSMC -->
+    <div class="prediction-card" data-category="buildout">
+      <div class="card-header">
+        <div>
+          <div class="card-number">Prediction #4 &nbsp;<span class="card-category cat-buildout">Buildout</span></div>
+          <div class="card-title">CoWoS packaging — not HBM — is the real bottleneck; GPU shipments will grow 40-60%, missing the bull case</div>
+        </div>
+        <div class="prob-container">
+          <div class="prob-ring">
+            <svg width="68" height="68"><circle class="bg" /><circle class="fill" style="stroke:var(--accent); stroke-dasharray:175.9; stroke-dashoffset:52.8;" /></svg>
+            <div class="prob-value">70%</div>
+          </div>
+          <div class="prob-label">confidence</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prediction-text">
+          CoWoS advanced packaging will remain the tightest constraint in the AI semiconductor stack through 2026, more binding than HBM wafer supply or advanced node capacity. Nvidia's GPU shipments will increase 40-60% YoY in 2026 — a strong year, but well below the 100%+ some bulls assume. GPU prices will remain elevated with no meaningful decline. Nvidia will maintain >60% of TSMC's CoWoS capacity, effectively rationing supply to competitors.
+        </div>
+        <div class="non-consensus">
+          <strong>Non-consensus angle:</strong> The market focuses on HBM shortages, but HBM production is scaling faster than CoWoS packaging. The real chokepoint is TSMC's ability to assemble chips, not produce memory. This distinction matters for investors because it means GPU supply expansion has a structural ceiling that HBM production increases alone can't fix.
+        </div>
+        <div class="falsifiable">
+          <strong>Falsifiable criteria:</strong> (1) Nvidia data center revenue grows 40-60% YoY in 2026 (their FY27). (2) TSMC CoWoS capacity remains "sold out" per their earnings calls through Q3 2026. (3) Average GPU cloud pricing (H100 equivalent) does not decline more than 15% through 2026.
+        </div>
+        <div class="key-data">
+          <div class="data-chip">Nvidia CoWoS share: <span>&gt;60% of TSMC capacity</span></div>
+          <div class="data-chip">HBM booked: <span>through 2026</span></div>
+          <div class="data-chip">TSMC 3nm util: <span>100% H1 2026</span></div>
+          <div class="data-chip">HBM price increase: <span>~20%</span></div>
+        </div>
+      </div>
+      <div class="evidence-section">
+        <div class="evidence-toggle" onclick="toggleEvidence(this)">
+          <span class="arrow">&#9654;</span> Evidence Tracker (4 items)
+        </div>
+        <div class="evidence-content">
+          <div class="evidence-columns">
+            <div class="evidence-col supporting">
+              <h4>&#9650; Supporting</h4>
+              <div class="evidence-item">TSMC stated CoWoS capacity "very tight and remains sold out through 2025 and into 2026." Nvidia booked 595,000 CoWoS wafers by 2026.<span class="ev-date">Late 2025 — TSMC earnings</span></div>
+              <div class="evidence-item">CoWoS demand growing ~113% YoY vs. capacity growing ~100%, creating a structural deficit. Google forced to cut production targets despite internal need.<span class="ev-date">2025 — Industry analysis</span></div>
+            </div>
+            <div class="evidence-col contradicting">
+              <h4>&#9660; Contradicting</h4>
+              <div class="evidence-item">Samsung planning ~50% HBM capacity surge and HBM4 mass production launch in Feb 2026, which could shift the bottleneck back to HBM if packaging expands faster than expected.<span class="ev-date">Feb 2026 — Samsung</span></div>
+              <div class="evidence-item">TSMC 2nm production ramping to 60K+ wafers/month in 2026 with 4 fabs — new node capacity could alleviate some packaging pressure through design efficiency gains.<span class="ev-date">2026 — TSMC</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREDICTION 5: Hyperscaler Margins -->
+    <div class="prediction-card" data-category="financials">
+      <div class="card-header">
+        <div>
+          <div class="card-number">Prediction #5 &nbsp;<span class="card-category cat-financials">Financials</span></div>
+          <div class="card-title">Hyperscaler margins will dip 2-4 points — enough to notice, not enough to panic</div>
+        </div>
+        <div class="prob-container">
+          <div class="prob-ring">
+            <svg width="68" height="68"><circle class="bg" /><circle class="fill" style="stroke:var(--green); stroke-dasharray:175.9; stroke-dashoffset:44.0;" /></svg>
+            <div class="prob-value">75%</div>
+          </div>
+          <div class="prob-label">confidence</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prediction-text">
+          Average hyperscaler operating margins (Microsoft, Google, Amazon, Meta) will decline 2-4 percentage points through FY2026, driven by $650B+ collective capex. But margins will NOT collapse (&gt;5-point decline) because cloud AI revenue growth (30-40% YoY) will partially offset infrastructure costs. Google Cloud's margin expansion (from 17% to 30% in one year) provides the template: AI investment eventually translates to cloud profitability.
+        </div>
+        <div class="non-consensus">
+          <strong>Non-consensus angle:</strong> Bears predict margin collapse under $650B capex. Bulls say AI revenue fully offsets. The data supports a middle path: modest compression that the market tolerates because revenue acceleration demonstrates the investment thesis is working. Google Cloud going from breakeven to 30% margins in 18 months is the proof point most analysts underweight.
+        </div>
+        <div class="falsifiable">
+          <strong>Falsifiable criteria:</strong> (1) Average operating margin across MSFT, GOOG, AMZN, META declines 2-4pp by Q4 2026 vs. Q4 2025. (2) No individual company sees &gt;6pp margin decline. (3) Cloud AI revenue growth exceeds 25% YoY for all three cloud providers.
+        </div>
+        <div class="key-data">
+          <div class="data-chip">MSFT op margin: <span>45.1%</span></div>
+          <div class="data-chip">GOOG op margin: <span>31.6%</span></div>
+          <div class="data-chip">AWS op margin: <span>35%</span></div>
+          <div class="data-chip">META op margin: <span>41%</span></div>
+          <div class="data-chip">2026E capex: <span>~$650B collective</span></div>
+        </div>
+      </div>
+      <div class="evidence-section">
+        <div class="evidence-toggle" onclick="toggleEvidence(this)">
+          <span class="arrow">&#9654;</span> Evidence Tracker (4 items)
+        </div>
+        <div class="evidence-content">
+          <div class="evidence-columns">
+            <div class="evidence-col supporting">
+              <h4>&#9650; Supporting</h4>
+              <div class="evidence-item">Google Cloud margins surged from 17.5% to 30.1% in one year, demonstrating AI infrastructure investment can drive rapid profitability improvement.<span class="ev-date">Q4 2025 — Alphabet earnings</span></div>
+              <div class="evidence-item">Cloud infrastructure revenue growing 25% YoY to $102.6B quarterly, outpacing the rate of capex growth and suggesting monetization is beginning.<span class="ev-date">Q3 2025 — Industry data</span></div>
+            </div>
+            <div class="evidence-col contradicting">
+              <h4>&#9660; Contradicting</h4>
+              <div class="evidence-item">Capex as % of revenue rose from 9% (2021) to 22%+ (2025), with Oracle and Microsoft at 57% and 45% capital intensity respectively — unprecedented strain.<span class="ev-date">2025 — Financial data</span></div>
+              <div class="evidence-item">~$200B in data center debt raised in 2025, with market projected to exceed $1T by 2028. Shift from cash-funded to debt-funded capex creates new risks.<span class="ev-date">2025 — Market analysis</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREDICTION 6: Tech Stock Correction -->
+    <div class="prediction-card" data-category="financials">
+      <div class="card-header">
+        <div>
+          <div class="card-number">Prediction #6 &nbsp;<span class="card-category cat-financials">Financials</span></div>
+          <div class="card-title">A 10-15% AI-driven correction hits 2+ Mag Seven stocks in mid-2026, but it's a buying opportunity</div>
+        </div>
+        <div class="prob-container">
+          <div class="prob-ring">
+            <svg width="68" height="68"><circle class="bg" /><circle class="fill" style="stroke:var(--yellow); stroke-dasharray:175.9; stroke-dashoffset:61.6;" /></svg>
+            <div class="prob-value">65%</div>
+          </div>
+          <div class="prob-label">confidence</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prediction-text">
+          At least 2 Magnificent Seven stocks will experience a 10-15% correction in 2026, most likely in Q2-Q3 when the gap between 2025 capex commitments and revenue realization is most acute. However, this correction will prove to be a buying opportunity, not the start of a sustained downturn. By Q4 2026, recovering enterprise adoption data will support a rebound. Unlike the dot-com bust, these companies are enormously profitable with real AI revenue growth.
+        </div>
+        <div class="non-consensus">
+          <strong>Non-consensus angle:</strong> This is contrarian to both sides. AI bubble bears expect a crash; AI bulls expect no correction. The data suggests a middle ground: a real but temporary correction driven by quarterly earnings disappointments, which resolves as the adoption curve matures. Amazon's 9.6% drop on $200B capex guidance is a preview of this pattern.
+        </div>
+        <div class="falsifiable">
+          <strong>Falsifiable criteria:</strong> (1) At least 2 of MSFT, GOOG, AMZN, META, NVDA, AAPL, TSLA see a 10%+ peak-to-trough decline in 2026 where AI spend is cited as the catalyst. (2) Those same stocks are within 5% of their pre-correction levels by Dec 31, 2026.
+        </div>
+        <div class="key-data">
+          <div class="data-chip">Amazon post-earnings: <span>-9.6% (Q4 2025)</span></div>
+          <div class="data-chip">Mag 7 2025: <span>lagged S&P 500</span></div>
+          <div class="data-chip">Capex/rev ratio: <span>22%+ (record)</span></div>
+        </div>
+      </div>
+      <div class="evidence-section">
+        <div class="evidence-toggle" onclick="toggleEvidence(this)">
+          <span class="arrow">&#9654;</span> Evidence Tracker (4 items)
+        </div>
+        <div class="evidence-content">
+          <div class="evidence-columns">
+            <div class="evidence-col supporting">
+              <h4>&#9650; Supporting</h4>
+              <div class="evidence-item">Mag Seven collectively underperformed broader tech indices in 2025 — the trend of underperformance is already in motion.<span class="ev-date">2025 — Morningstar</span></div>
+              <div class="evidence-item">Cash flow for the group "actually peaks all the way back in 2024...everything started to deteriorate in 2025" — creating fundamental pressure.<span class="ev-date">2025 — HB Wealth analysis</span></div>
+            </div>
+            <div class="evidence-col contradicting">
+              <h4>&#9660; Contradicting</h4>
+              <div class="evidence-item">Unlike dot-com, all Mag Seven companies are highly profitable with growing revenues. Any correction may be shallower than 10% given strong underlying businesses.<span class="ev-date">2026 — Financial fundamentals</span></div>
+              <div class="evidence-item">OpenAI hitting $20B ARR, Anthropic at $9B ARR, and rapidly growing cloud AI revenue demonstrate the investment thesis is materializing, potentially preventing a correction.<span class="ev-date">Early 2026 — Company data</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREDICTION 7: AI Revenue Growth -->
+    <div class="prediction-card" data-category="financials">
+      <div class="card-header">
+        <div>
+          <div class="card-number">Prediction #7 &nbsp;<span class="card-category cat-financials">Financials</span></div>
+          <div class="card-title">AI model company revenue growth decelerates meaningfully — but still exceptional by any normal standard</div>
+        </div>
+        <div class="prob-container">
+          <div class="prob-ring">
+            <svg width="68" height="68"><circle class="bg" /><circle class="fill" style="stroke:var(--accent); stroke-dasharray:175.9; stroke-dashoffset:52.8;" /></svg>
+            <div class="prob-value">70%</div>
+          </div>
+          <div class="prob-label">confidence</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prediction-text">
+          OpenAI will reach $35-45B ARR by end 2026 (75-125% growth, down from 233% in 2025). Anthropic will reach $18-25B ARR (100-175% growth, down from ~800% in 2025). Neither will match their 2025 growth rate, but both will still be among the fastest-growing technology companies in history. The deceleration is mathematical (larger base), not a sign of weakening demand. Anthropic's enterprise-first strategy will prove more durable than OpenAI's consumer-heavy model.
+        </div>
+        <div class="non-consensus">
+          <strong>Non-consensus angle:</strong> OpenAI projects 2.3x growth (to ~$46B). I think they slightly miss this target as consumer subscription growth plateaus and API pricing competition from DeepSeek and open-source models compresses margins. Anthropic's B2B positioning will prove more resilient, and it may close the gap with OpenAI faster than most expect.
+        </div>
+        <div class="falsifiable">
+          <strong>Falsifiable criteria:</strong> (1) OpenAI ARR between $35-45B by Dec 2026. (2) Anthropic ARR between $18-25B by Dec 2026. (3) Neither company's YoY ARR growth rate matches 2025 levels.
+        </div>
+        <div class="key-data">
+          <div class="data-chip">OpenAI ARR: <span>$20B (end 2025)</span></div>
+          <div class="data-chip">Anthropic ARR: <span>$9B (end 2025)</span></div>
+          <div class="data-chip">ChatGPT WAU: <span>800M+</span></div>
+          <div class="data-chip">Claude Code ARR: <span>$1B (Feb 2026)</span></div>
+        </div>
+      </div>
+      <div class="evidence-section">
+        <div class="evidence-toggle" onclick="toggleEvidence(this)">
+          <span class="arrow">&#9654;</span> Evidence Tracker (4 items)
+        </div>
+        <div class="evidence-content">
+          <div class="evidence-columns">
+            <div class="evidence-col supporting">
+              <h4>&#9650; Supporting</h4>
+              <div class="evidence-item">OpenAI's own projections: 2.3x in 2026, 2x in 2027, 1.6x in 2028 — they themselves expect deceleration. Historical SaaS growth curves support this pattern at scale.<span class="ev-date">2025 — OpenAI projections</span></div>
+              <div class="evidence-item">API pricing falling 10x annually puts pressure on per-query revenue. DeepSeek's 90% price undercut forces competitive pricing responses that compress growth.<span class="ev-date">2025-2026 — Market pricing</span></div>
+            </div>
+            <div class="evidence-col contradicting">
+              <h4>&#9660; Contradicting</h4>
+              <div class="evidence-item">ChatGPT WAU doubled from 400M to 800M in a single year — consumer adoption curve still accelerating, which could sustain growth above estimates.<span class="ev-date">Feb 2025 to Feb 2026 — OpenAI</span></div>
+              <div class="evidence-item">Anthropic's business customers represent 80% of revenue and grew from $1B to $9B ARR — enterprise demand shows no signs of slowing and could support 200%+ growth.<span class="ev-date">End 2025 — Anthropic</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREDICTION 8: Commoditization -->
+    <div class="prediction-card" data-category="market">
+      <div class="card-header">
+        <div>
+          <div class="card-number">Prediction #8 &nbsp;<span class="card-category cat-market">Market</span></div>
+          <div class="card-title">Base inference commoditizes, but a new premium tier around agentic systems and enterprise features prevents a race to zero</div>
+        </div>
+        <div class="prob-container">
+          <div class="prob-ring">
+            <svg width="68" height="68"><circle class="bg" /><circle class="fill" style="stroke:var(--accent); stroke-dasharray:175.9; stroke-dashoffset:52.8;" /></svg>
+            <div class="prob-value">70%</div>
+          </div>
+          <div class="prob-label">confidence</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prediction-text">
+          Open-source models will achieve functional parity with proprietary models for 70%+ of standard enterprise use cases by end 2026. API pricing for commodity inference will continue declining (though the rate slows in H2 2026). However, the market will NOT fully commoditize because a new premium tier emerges: agentic capabilities, enterprise security/compliance features, and system-level integrations create sustainable differentiation. Users won't just switch to the best <em>model</em> — they'll commit to the best <em>system</em>.
+        </div>
+        <div class="non-consensus">
+          <strong>Non-consensus angle:</strong> Bears say "LLMs are commoditized, model companies are doomed." Bulls say "moats are strong, switching costs are high." Both miss the structural shift: the value layer is migrating from the model to the system. Companies that build the best agentic infrastructure (tool use, memory, orchestration) will command premium pricing even as base inference approaches zero.
+        </div>
+        <div class="falsifiable">
+          <strong>Falsifiable criteria:</strong> (1) Best open-source model scores within 5 points of best proprietary model on MMLU-Pro by Dec 2026. (2) At least one major AI provider introduces "agentic" or "enterprise" pricing tier that is 3x+ the cost of base inference. (3) API price decline rate (per token) slows from ~10x/year to &lt;5x in H2 2026.
+        </div>
+        <div class="key-data">
+          <div class="data-chip">Open vs. proprietary gap: <span>9 points (closing)</span></div>
+          <div class="data-chip">Price decline rate: <span>~10x/year</span></div>
+          <div class="data-chip">DeepSeek R1 vs GPT-4o: <span>~90% cheaper</span></div>
+          <div class="data-chip">OpenAI consumer share: <span>74%</span></div>
+        </div>
+      </div>
+      <div class="evidence-section">
+        <div class="evidence-toggle" onclick="toggleEvidence(this)">
+          <span class="arrow">&#9654;</span> Evidence Tracker (4 items)
+        </div>
+        <div class="evidence-content">
+          <div class="evidence-columns">
+            <div class="evidence-col supporting">
+              <h4>&#9650; Supporting</h4>
+              <div class="evidence-item">Open-source now within 9 points of proprietary leader, with parity expected by Q2 2026. Qwen, DeepSeek, and Llama all achieving near-frontier performance at fraction of cost.<span class="ev-date">Early 2026 — Benchmarks</span></div>
+              <div class="evidence-item">API gateways entering Gartner Hype Cycle, enabling model portability. Companies increasingly code against OpenAI-compatible endpoints for flexibility.<span class="ev-date">2025 — Gartner</span></div>
+            </div>
+            <div class="evidence-col contradicting">
+              <h4>&#9660; Contradicting</h4>
+              <div class="evidence-item">Google's 37% market share in document tasks via Workspace integration demonstrates that ecosystem lock-in creates durable differentiation even at the model layer.<span class="ev-date">2025 — Market data</span></div>
+              <div class="evidence-item">Anthropic's Claude Code hit $1B ARR in under a year, showing that differentiated deployment tools (not just models) can command strong pricing and loyalty.<span class="ev-date">Feb 2026 — Anthropic</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREDICTION 9: Coding Tools -->
+    <div class="prediction-card" data-category="adoption">
+      <div class="card-header">
+        <div>
+          <div class="card-number">Prediction #9 &nbsp;<span class="card-category cat-adoption">Adoption</span></div>
+          <div class="card-title">AI coding tools exceed 2025's growth as non-developers join — but quality backlash accelerates</div>
+        </div>
+        <div class="prob-container">
+          <div class="prob-ring">
+            <svg width="68" height="68"><circle class="bg" /><circle class="fill" style="stroke:var(--yellow); stroke-dasharray:175.9; stroke-dashoffset:61.6;" /></svg>
+            <div class="prob-value">65%</div>
+          </div>
+          <div class="prob-label">confidence</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prediction-text">
+          AI coding tool revenue growth will EXCEED 2025's pace as the market expands beyond professional developers to product managers, designers, and citizen coders. GitHub Copilot will surpass 3M paid subscribers; Cursor will exceed $2B ARR. However, positive developer sentiment will drop below 55% (from 60% today, 70%+ in 2023) as code quality concerns, technical debt accumulation, and security vulnerabilities from AI-generated code become prominent industry topics. The market consolidates around Copilot, Cursor, and Claude Code.
+        </div>
+        <div class="non-consensus">
+          <strong>Non-consensus angle:</strong> Most analysts expect coding tool growth to decelerate as early adopters are saturated. I think the addressable market is expanding, not saturating — because AI coding tools are becoming accessible to non-developers. The "everyone codes" thesis is beginning to play out. But this expansion brings a quality reckoning.
+        </div>
+        <div class="falsifiable">
+          <strong>Falsifiable criteria:</strong> (1) Copilot exceeds 3M paid subscribers by Dec 2026. (2) Cursor exceeds $2B ARR. (3) Major developer survey shows positive AI coding tool sentiment below 55%.
+        </div>
+        <div class="key-data">
+          <div class="data-chip">Copilot subscribers: <span>1.3M paid (Jul 2025)</span></div>
+          <div class="data-chip">Cursor ARR: <span>$500M+ (May 2025)</span></div>
+          <div class="data-chip">Dev AI usage: <span>72-85%</span></div>
+          <div class="data-chip">Positive sentiment: <span>60% (declining)</span></div>
+        </div>
+      </div>
+      <div class="evidence-section">
+        <div class="evidence-toggle" onclick="toggleEvidence(this)">
+          <span class="arrow">&#9654;</span> Evidence Tracker (4 items)
+        </div>
+        <div class="evidence-content">
+          <div class="evidence-columns">
+            <div class="evidence-col supporting">
+              <h4>&#9650; Supporting</h4>
+              <div class="evidence-item">Cursor achieved the fastest SaaS growth ever: $1M to $100M ARR in 12 months. Hit $500M ARR by May 2025 with almost entirely organic growth, and 1M DAUs.<span class="ev-date">May 2025 — Sacra</span></div>
+              <div class="evidence-item">Developer positive sentiment dropped from 70%+ (2023) to 60% (2025), tracking the pattern of initial enthusiasm giving way to practical quality concerns.<span class="ev-date">2025 — Stack Overflow survey</span></div>
+            </div>
+            <div class="evidence-col contradicting">
+              <h4>&#9660; Contradicting</h4>
+              <div class="evidence-item">Professional developer population is ~27M globally — market may approach saturation faster than expected, limiting total addressable market for premium subscriptions.<span class="ev-date">2025 — Industry estimates</span></div>
+              <div class="evidence-item">Copilot enterprise customer growth at 75% QoQ, but Copilot's 42% market share suggests market leadership may be challenged by Cursor's rapid rise, creating churn dynamics.<span class="ev-date">Jul 2025 — GitHub</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREDICTION 10: US vs China Adoption -->
+    <div class="prediction-card" data-category="adoption">
+      <div class="card-header">
+        <div>
+          <div class="card-number">Prediction #10 &nbsp;<span class="card-category cat-adoption">Adoption</span></div>
+          <div class="card-title">China outpaces the US in both enterprise and consumer AI adoption through 2026</div>
+        </div>
+        <div class="prob-container">
+          <div class="prob-ring">
+            <svg width="68" height="68"><circle class="bg" /><circle class="fill" style="stroke:var(--accent); stroke-dasharray:175.9; stroke-dashoffset:52.8;" /></svg>
+            <div class="prob-value">70%</div>
+          </div>
+          <div class="prob-label">confidence</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prediction-text">
+          China will outpace the US in enterprise AI adoption velocity through 2026, with production deployment rates exceeding the US by 10+ percentage points by year-end. This is driven by China's "AI Plus" national initiative, less regulatory friction, and a cultural disposition toward faster deployment of emerging technology. For consumers, combined Chinese AI app MAU will exceed 500M (Doubao alone is at 175M) while US consumer growth decelerates as ChatGPT approaches saturation in its core demographics.
+        </div>
+        <div class="non-consensus">
+          <strong>Non-consensus angle:</strong> The Western consensus assumes US leadership in AI adoption. The data tells a different story. China uses AI more frequently in enterprise (25% regular use vs. US at 15%), suffers less from "pilot purgatory," and benefits from state-coordinated deployment mandates. China's lower salary costs also make the ROI math easier for enterprise automation.
+        </div>
+        <div class="falsifiable">
+          <strong>Falsifiable criteria:</strong> (1) By Dec 2026, a credible survey (McKinsey, Deloitte, or equivalent) shows China enterprise AI production deployment rate 10+ points above US. (2) Combined Chinese AI app MAU (Doubao + Kimi + DeepSeek + others) exceeds 500M. (3) ChatGPT WAU growth slows to &lt;30% YoY in H2 2026.
+        </div>
+        <div class="key-data">
+          <div class="data-chip">China regular AI use: <span>25% of workers</span></div>
+          <div class="data-chip">US regular AI use: <span>15% of workers</span></div>
+          <div class="data-chip">Doubao MAU: <span>175M</span></div>
+          <div class="data-chip">ChatGPT WAU: <span>800M</span></div>
+        </div>
+      </div>
+      <div class="evidence-section">
+        <div class="evidence-toggle" onclick="toggleEvidence(this)">
+          <span class="arrow">&#9654;</span> Evidence Tracker (4 items)
+        </div>
+        <div class="evidence-content">
+          <div class="evidence-columns">
+            <div class="evidence-col supporting">
+              <h4>&#9650; Supporting</h4>
+              <div class="evidence-item">China's "AI Plus" initiative launching in 2026 aims for "fully AI-powered" society by 2035 — state coordination accelerates deployment beyond what market forces alone achieve.<span class="ev-date">2026 — Chinese government</span></div>
+              <div class="evidence-item">Chinese organizations at 83% "using GenAI" vs US at 65%. Greater China workers use AI regularly at 25% vs North America at 15%.<span class="ev-date">2025 — Multiple surveys</span></div>
+            </div>
+            <div class="evidence-col contradicting">
+              <h4>&#9660; Contradicting</h4>
+              <div class="evidence-item">US maintains 2.4x higher private AI funding ($67.2B vs $43.8B) and retains 57% of elite AI researchers — resource advantage could translate to better deployment tools and faster time-to-value.<span class="ev-date">2025 — Investment data</span></div>
+              <div class="evidence-item">North America shows higher cross-functional adoption (42% for both work and personal) suggesting deeper integration into workflows that could accelerate production deployment.<span class="ev-date">2025 — McKinsey</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREDICTION 11: China Capabilities Gap -->
+    <div class="prediction-card" data-category="china">
+      <div class="card-header">
+        <div>
+          <div class="card-number">Prediction #11 &nbsp;<span class="card-category cat-china">China</span></div>
+          <div class="card-title">Benchmark gap narrows to 2-3 months, but the US maintains a significant lead in agentic and system-level capabilities</div>
+        </div>
+        <div class="prob-container">
+          <div class="prob-ring">
+            <svg width="68" height="68"><circle class="bg" /><circle class="fill" style="stroke:var(--green); stroke-dasharray:175.9; stroke-dashoffset:44.0;" /></svg>
+            <div class="prob-value">75%</div>
+          </div>
+          <div class="prob-label">confidence</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prediction-text">
+          The US-China frontier model gap will narrow from the current 4-7 month average to 2-3 months by end 2026. Chinese models will achieve parity or leadership on specific benchmarks (math, coding, multilingual tasks). However, US companies will maintain a meaningful lead in agentic capabilities, long-context reasoning, multimodal integration, and enterprise system features. The benchmark convergence story will obscure a widening gap in deployment-ready, system-level AI capabilities.
+        </div>
+        <div class="non-consensus">
+          <strong>Non-consensus angle:</strong> Western analysts tend to either dismiss Chinese models ("they're behind") or catastrophize ("they've caught up"). The nuanced reality: Chinese models are closing fast on point benchmarks but the qualitative gap in system-level capabilities (tool use, agents, enterprise features, safety) remains significant and may actually widen as US companies invest heavily in these areas.
+        </div>
+        <div class="falsifiable">
+          <strong>Falsifiable criteria:</strong> (1) By Dec 2026, a Chinese model scores within 2 points of the leading US model on MMLU-Pro. (2) No Chinese model matches the best US model on an agentic benchmark (SWE-bench Verified or equivalent real-world task completion test). (3) Epoch AI's measured US-China lag narrows to &lt;4 months.
+        </div>
+        <div class="key-data">
+          <div class="data-chip">Current avg lag: <span>7 months (Epoch AI)</span></div>
+          <div class="data-chip">MMLU gap: <span>0.3pp (nearly closed)</span></div>
+          <div class="data-chip">MATH gap: <span>1.6pp</span></div>
+          <div class="data-chip">HumanEval gap: <span>3.7pp</span></div>
+        </div>
+      </div>
+      <div class="evidence-section">
+        <div class="evidence-toggle" onclick="toggleEvidence(this)">
+          <span class="arrow">&#9654;</span> Evidence Tracker (4 items)
+        </div>
+        <div class="evidence-content">
+          <div class="evidence-columns">
+            <div class="evidence-col supporting">
+              <h4>&#9650; Supporting</h4>
+              <div class="evidence-item">MMLU gap narrowed from 17.5pp (2023) to 0.3pp (2024). MATH gap narrowed from 24.3pp to 1.6pp. HumanEval gap from 31.6pp to 3.7pp — convergence is accelerating.<span class="ev-date">End 2024 — Epoch AI</span></div>
+              <div class="evidence-item">DeepSeek matched frontier performance using ~1/10th the training compute, suggesting Chinese labs can close capability gaps even under chip export constraints.<span class="ev-date">Jan 2025 — DeepSeek</span></div>
+            </div>
+            <div class="evidence-col contradicting">
+              <h4>&#9660; Contradicting</h4>
+              <div class="evidence-item">US invests 2.4x more in private AI R&D and retains 57% of elite researchers. This resource advantage compounds over time, potentially maintaining or widening the gap.<span class="ev-date">2025 — Investment data</span></div>
+              <div class="evidence-item">Trump administration's January 2026 H200 export reversal could give China 250% compute boost — potentially accelerating closing even faster than 2-3 months.<span class="ev-date">Jan 2026 — Policy analysis</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREDICTION 12: Chinese Open Model Revenue -->
+    <div class="prediction-card" data-category="china">
+      <div class="card-header">
+        <div>
+          <div class="card-number">Prediction #12 &nbsp;<span class="card-category cat-china">China</span></div>
+          <div class="card-title">Chinese open models dominate downloads but generate &lt;10% of AI revenue from international markets</div>
+        </div>
+        <div class="prob-container">
+          <div class="prob-ring">
+            <svg width="68" height="68"><circle class="bg" /><circle class="fill" style="stroke:var(--green); stroke-dasharray:175.9; stroke-dashoffset:35.2;" /></svg>
+            <div class="prob-value">80%</div>
+          </div>
+          <div class="prob-label">confidence</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="prediction-text">
+          Chinese open-source models will reach 40%+ of global open model downloads by end 2026 (from ~30% today), driven by Qwen, DeepSeek, and new entrants. However, this popularity will NOT translate into significant international revenue. Less than 10% of Alibaba's, ByteDance's, or other Chinese companies' AI revenue will come from outside China. Downloads are driven by cost-conscious developers and emerging-market enterprises, not by revenue-generating enterprise customers in developed markets, where security/compliance concerns and geopolitical risk create insurmountable barriers.
+        </div>
+        <div class="non-consensus">
+          <strong>Non-consensus angle:</strong> There's a narrative that Chinese models are "conquering the world" based on impressive download numbers. But downloads are a vanity metric: Qwen has 750M+ downloads yet Alibaba's international AI revenue is negligible. The conversion from "developer downloads" to "enterprise revenue in developed markets" faces structural barriers (data sovereignty, security audits, compliance requirements) that won't be solved in 2026.
+        </div>
+        <div class="falsifiable">
+          <strong>Falsifiable criteria:</strong> (1) Chinese models reach 40%+ share of open model downloads on Hugging Face by Dec 2026. (2) No major Chinese AI company reports &gt;10% of AI revenue from non-Chinese markets in their financial disclosures or credible estimates.
+        </div>
+        <div class="key-data">
+          <div class="data-chip">Chinese model usage share: <span>~30% global</span></div>
+          <div class="data-chip">Qwen downloads: <span>750M+ cumulative</span></div>
+          <div class="data-chip">DeepSeek adoption: <span>strongest in developing nations</span></div>
+          <div class="data-chip">China AI market: <span>$28B → $202B by 2032</span></div>
+        </div>
+      </div>
+      <div class="evidence-section">
+        <div class="evidence-toggle" onclick="toggleEvidence(this)">
+          <span class="arrow">&#9654;</span> Evidence Tracker (4 items)
+        </div>
+        <div class="evidence-content">
+          <div class="evidence-columns">
+            <div class="evidence-col supporting">
+              <h4>&#9650; Supporting</h4>
+              <div class="evidence-item">Qwen replaced Llama as most-downloaded model family on Hugging Face in Sep 2025. Chinese developers now account for 17.1% of all downloads, exceeding US at 15.8%.<span class="ev-date">Sep 2025 — Hugging Face</span></div>
+              <div class="evidence-item">DeepSeek market share concentrated in developing nations (56% Belarus, 49% Cuba, 43% Russia) — not in revenue-rich developed markets.<span class="ev-date">Jan 2026 — Microsoft report</span></div>
+            </div>
+            <div class="evidence-col contradicting">
+              <h4>&#9660; Contradicting</h4>
+              <div class="evidence-item">China digital exports surging with Alibaba and Tencent leading global push. If AI is embedded in existing commerce platforms, revenue attribution may undercount international AI revenue.<span class="ev-date">Feb 2026 — Bloomberg</span></div>
+              <div class="evidence-item">ByteDance's Doubao platform has 175M MAU and captures 13% of China's AI cloud revenue — massive domestic scale could fund international expansion that eventually converts to revenue.<span class="ev-date">H1 2025 — Market data</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /predictions -->
+
+</div><!-- /container -->
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div>
+        <div class="footer-text">AI Predictions 2026 — Research compiled February 11, 2026</div>
+        <div class="footer-text" style="margin-top:4px;">Probabilities reflect the author's assessment based on available data. Not investment advice.</div>
+      </div>
+      <a class="methodology-link" onclick="document.getElementById('methodologyModal').classList.add('show')">Methodology &amp; Sources</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Methodology Modal -->
+<div class="modal-overlay" id="methodologyModal" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('methodologyModal').classList.remove('show')">&times;</button>
+    <h2>Methodology</h2>
+    <p>These predictions are generated through a systematic research process combining quantitative data analysis with qualitative expert assessment. Each prediction follows a structured framework:</p>
+    <p><strong>1. Data Collection:</strong> Extensive web research across financial filings (10-K, 10-Q, earnings calls), industry benchmarks (Epoch AI, SWE-bench, MMLU), market surveys (McKinsey, Deloitte, Gartner), and technical publications.</p>
+    <p><strong>2. Base Rate Analysis:</strong> Historical patterns from analogous technology cycles (cloud computing, mobile, 5G) inform structural expectations about adoption curves, margin dynamics, and investment cycles.</p>
+    <p><strong>3. Falsifiability Design:</strong> Each prediction specifies concrete, measurable criteria that will determine whether the prediction was correct. Criteria reference specific benchmarks, financial metrics, or survey results.</p>
+    <p><strong>4. Probability Calibration:</strong> Probabilities reflect confidence in the specific falsifiable claim, not general directional views. A 70% probability means there is roughly a 30% chance the specific criteria will not be met, even if the general direction is correct.</p>
+    <p><strong>5. Non-Consensus Identification:</strong> Each prediction explicitly identifies where it diverges from prevailing market narratives and explains the data-driven reasoning for the divergence.</p>
+    <p><strong>Key Sources:</strong> Epoch AI (model benchmarks, scaling analysis), company earnings (MSFT, GOOG, AMZN, META), TSMC capacity data, PJM electricity market data, McKinsey/Deloitte AI surveys, Stanford HAI reports, Hugging Face download data, SaaS revenue trackers (Sacra, SaaStr).</p>
+    <p style="color:var(--yellow);margin-top:16px;"><strong>Disclaimer:</strong> These predictions are analytical assessments, not investment advice. Past performance of prediction accuracy is not indicative of future results. All probabilities are subjective estimates subject to significant uncertainty.</p>
+  </div>
+</div>
+
+<script>
+  // Tab filtering
+  document.querySelectorAll('.nav-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const filter = tab.dataset.filter;
+      document.querySelectorAll('.prediction-card').forEach(card => {
+        if (filter === 'all' || card.dataset.category === filter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // Evidence toggle
+  function toggleEvidence(el) {
+    const content = el.nextElementSibling;
+    const arrow = el.querySelector('.arrow');
+    content.classList.toggle('show');
+    arrow.classList.toggle('open');
+    const count = content.querySelectorAll('.evidence-item').length;
+    el.innerHTML = `<span class="arrow ${content.classList.contains('show') ? 'open' : ''}">&#9654;</span> Evidence Tracker (${count} items)`;
+  }
+
+  // Animate probability rings on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.prob-ring .fill').forEach(circle => {
+          circle.style.transition = 'stroke-dashoffset 1s ease';
+        });
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.prediction-card').forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>
